@@ -1,10 +1,18 @@
 {
-  "name": "praticando-playwright",
+  "name": "automation-linkedin",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "LinkedIn-focused browser automation and quality assurance framework",
   "scripts": {
-    "chrome": "npx playwright test --project=chromium --headed"
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:file": "playwright test",
+    "report:open": "playwright show-report reports/html",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "playwright:validate": "playwright test --list --pass-with-no-tests"
   },
   "keywords": [],
   "author": "",
@@ -12,6 +20,13 @@
   "type": "commonjs",
   "devDependencies": {
     "@playwright/test": "^1.57.0",
-    "@types/node": "^25.0.2"
+    "@types/node": "^25.0.2",
+    "@eslint/js": "^9.39.2",
+    "dotenv": "^17.2.3",
+    "eslint": "^9.39.2",
+    "eslint-config-prettier": "^10.1.8",
+    "prettier": "^3.7.4",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.48.1"
   }
 }
