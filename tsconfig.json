@@ -14,6 +14,7 @@
   },
   "include": [
     "config/**/*.ts",
+    "scripts/**/*.mts",
     "playwright.config.ts",
     "tests/ui/pages/**/*.ts",
     "tests/ui/fixtures/**/*.ts",

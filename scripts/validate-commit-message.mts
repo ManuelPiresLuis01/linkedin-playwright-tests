@@ -8,7 +8,7 @@ if (!messageFile) {
   exit(1);
 }
 
-const subject = readFileSync(messageFile, 'utf8').split(/\r?\n/, 1)[0];
+const subject = readFileSync(messageFile, 'utf8').split(/\r?\n/, 1)[0] ?? '';
 const allowedTypes = 'feat|fix|hotfix|release|docs|style|refactor|test|chore|build|ci|perf|revert';
 const commitPattern = new RegExp(`^(${allowedTypes})(\\([a-zA-Z0-9._/-]+\\))?!?: .+`);
 
