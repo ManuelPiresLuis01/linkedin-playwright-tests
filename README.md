@@ -1,64 +1,74 @@
-# Automação do LinkedIn
+# LinkedIn Playwright Tests
 
-Projecto de automação de testes de interface do LinkedIn, desenvolvido com Playwright e TypeScript. A arquitectura segue a organização por camadas e tipos de teste usada no projecto INAGBE, ajustada às funcionalidades atualmente cobertas.
+Suite de testes de interface do LinkedIn, escrita em TypeScript com Playwright Test. A suite cobre páginas públicas e faz validações de interface e navegação. Os casos de cadastro não submetem dados de registo.
 
-## Arquitectura
+## Arquitetura
+
+O projeto usa **arquitetura em camadas baseada no Page Object Model (POM)**. O POM coloca locators e operações de interface em classes próprias de cada página, enquanto as specs descrevem os cenários sem conhecer os detalhes de seletores. A camada `BasePage` reúne comportamentos comuns; fixtures criam e fornecem cada Page Object ao teste.
+
+As specs usam **BDD (Behavior-Driven Development)** para organizar os cenários em `Dado`, `Quando` e `Então`, registados com `test.step`. BDD é o estilo de escrita dos casos; neste projeto, não é uma framework separada como Cucumber.
+
+O projeto separa configuração, especificações BDD, fixtures, Page Objects e dados de teste:
 
 ```text
-config/                         Configuração dos ambientes e aplicação
-  environments/                 Configurações por ambiente
-tests/
-  ui/
-    fixtures/                   Fixtures partilhadas do Playwright
-    pages/                      Page Objects e componentes de interface
-    specs/
-      e2e/                      Casos de teste funcionais, identificados LK-CT-n
-  api/                          Reservado para testes de API
-  performance/                  Reservado para testes de desempenho
-utils/                          Funções e dados de suporte
-reports/                        Relatórios HTML
-test-results/                   Evidências de execução
-playwright.config.ts            Configuração global do Playwright
+config/
+  environment.config.ts       Valores fixos da aplicação e leitura do .env
+tests/ui/
+  fixtures/fixtures.ts        Criação dos Page Objects por teste
+  pages/
+    BasePage.ts               Navegação e validações reutilizáveis
+    pagina-inicial-page.ts    Page Object da suite pagina-inicial.spec.ts
+    inicio-sessao-page.ts     Page Object da suite inicio-sessao.spec.ts
+    cadastro-page.ts          Page Object da suite cadastro.spec.ts
+  specs/e2e/
+    pagina-inicial.spec.ts    Casos LK-CT-1 e LK-CT-2
+    inicio-sessao.spec.ts     Casos LK-CT-3 a LK-CT-7
+    cadastro.spec.ts          Casos LK-CT-8 a LK-CT-13
+utils/
+  base-url.ts                 URLs usadas pelos Page Objects
+  test-data.ts                Dados fictícios para testes negativos
+playwright.config.ts          Chromium, timeouts, workers e evidências
+INSTAL.md                    Instalação e primeiros comandos
+STANDARDS.md                 Regras de automação e contribuição
+LICENSE                      Licença ISC
 ```
 
-Os testes são independentes e usam um contexto isolado do navegador. A cobertura actual é pública e apenas de leitura: página inicial, navegação para início de sessão e estrutura do formulário. Não submete credenciais nem acede a áreas autenticadas.
+### Responsabilidades
 
-## Requisitos e configuração
+- **Specs** descrevem cada cenário com `Dado`, `Quando` e `Então`, usando `test.step`. Cada teste tem um identificador `LK-CT-n`.
+- **Fixtures** criam uma instância isolada de cada Page Object para o `page` fornecido pelo Playwright.
+- **Page Objects** guardam locators e operações próprias de uma página. O nome do ficheiro acompanha o nome da suite.
+- **BasePage** contém navegação e asserções partilhadas, além do controlo comum de campos protegidos.
+- **Configuração** mantém URLs e timeouts no código. O `.env` aceita apenas `HEADLESS`, `LINKEDIN_TEST_EMAIL` e `LINKEDIN_TEST_PASSWORD`.
+- **Dados de teste** são criados em `utils/test-data.ts`; os dados negativos usam o domínio reservado `.invalid`.
 
-Instale as dependências e crie o ficheiro local de ambiente:
+As pages concretas herdam de `BasePage`. Os métodos de ação e validação nas pages registam os passos no relatório Playwright. Os helpers de criação de locators são funções síncronas, sem ações de teste.
 
-```powershell
-npm ci
-Copy-Item .env.example .env
-```
+## Instalação
 
-O endereço padrão é `https://www.linkedin.com`. Ajuste os valores em `.env` quando necessário. Não coloque credenciais reais, cookies ou tokens no repositório. Os testes não precisam de credenciais.
+Segue os passos completos em [INSTAL.md](INSTAL.md).
 
 ## Executar
 
 ```bash
 npm test
 npm run test:headed
-npm run test:file -- tests/ui/specs/e2e/pagina-inicial.spec.ts
+npm run test:file -- tests/ui/specs/e2e/cadastro.spec.ts
+npm run playwright:validate
 ```
 
-Os casos são nomeados `LK-CT-1`, `LK-CT-2`, etc. O identificador deve permanecer no título do teste para permitir rastreabilidade nos relatórios.
+O projeto testa o LinkedIn público em Chromium. O site pode responder de forma diferente por idioma, região ou controlos anti-automação. Os testes não contornam CAPTCHA ou MFA.
 
-## Qualidade e relatórios
+## Qualidade
 
 ```bash
 npm run typecheck
 npm run lint
 npm run format:check
-npm run report:open
 ```
 
-O relatório HTML é guardado em `reports/html/`. Capturas, traces e vídeos de falhas ficam em `test-results/`. A plataforma pode variar por região, idioma ou restrições de acesso; os testes não contornam CAPTCHA, MFA ou mecanismos anti-automação.
+O workflow do GitHub executa typecheck, lint e verificação de formatação. O Playwright guarda o relatório HTML em `reports/html/`; capturas, traces e vídeos de falhas ficam em `test-results/`.
 
-## Casos cobertos
+## Licença
 
-| Identificador | Caso |
-| --- | --- |
-| LK-CT-1 | Carregar e identificar a página inicial do LinkedIn |
-| LK-CT-2 | Aceder ao início de sessão e regressar à página inicial |
-| LK-CT-3 | Verificar os campos e ligações do formulário de início de sessão |
+Distribuído sob a licença ISC. Consulta [LICENSE](LICENSE).

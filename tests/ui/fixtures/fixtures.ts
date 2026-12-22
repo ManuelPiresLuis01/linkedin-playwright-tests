@@ -1,18 +1,23 @@
 import { test as base } from '@playwright/test';
-import { HomePage } from '../pages/HomePage';
-import { LoginPage } from '../pages/LoginPage';
+import { CadastroPage } from '../pages/cadastro-page';
+import { InicioSessaoPage } from '../pages/inicio-sessao-page';
+import { PaginaInicialPage } from '../pages/pagina-inicial-page';
 
 interface LinkedInFixtures {
-  homePage: HomePage;
-  loginPage: LoginPage;
+  cadastroPage: CadastroPage;
+  inicioSessaoPage: InicioSessaoPage;
+  paginaInicialPage: PaginaInicialPage;
 }
 
 export const test = base.extend<LinkedInFixtures>({
-  homePage: async ({ page }, use): Promise<void> => {
-    await use(new HomePage(page));
+  cadastroPage: async ({ page }, use) => {
+    await use(new CadastroPage(page));
   },
-  loginPage: async ({ page }, use): Promise<void> => {
-    await use(new LoginPage(page));
+  inicioSessaoPage: async ({ page }, use) => {
+    await use(new InicioSessaoPage(page));
+  },
+  paginaInicialPage: async ({ page }, use) => {
+    await use(new PaginaInicialPage(page));
   },
 });
 

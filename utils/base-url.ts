@@ -3,5 +3,5 @@ import { appConfig } from '../config/environment.config';
 export const baseURL = {
   base: appConfig.baseUrl,
   login: appConfig.loginUrl,
-  feed: appConfig.feedUrl,
+  signup: appConfig.signupUrl,
 };
