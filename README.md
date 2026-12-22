@@ -59,6 +59,10 @@ npm run playwright:validate
 
 O projeto testa o LinkedIn público em Chromium. O site pode responder de forma diferente por idioma, região ou controlos anti-automação. Os testes não contornam CAPTCHA ou MFA.
 
+## Casos cobertos
+
+Consulta a tabela de identificadores, suites e resultados validados em [CASOS-DE-TESTE.md](CASOS-DE-TESTE.md).
+
 ## Qualidade
 
 ```bash
