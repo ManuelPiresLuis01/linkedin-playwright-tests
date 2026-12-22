@@ -16,7 +16,7 @@
     "playwright:validate": "playwright test --list --pass-with-no-tests"
   },
   "keywords": [],
-  "author": "manuelpiresluis01",
+  "author": "ManuelPiresLuis01",
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
