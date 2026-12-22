@@ -3,20 +3,20 @@ import { baseURL } from '../../../utils/base-url';
 import { BasePage, locatorVisivel, porPapelVisivel } from './BasePage';
 
 export class CadastroPage extends BasePage {
-  private readonly emailInput: Locator;
-  private readonly passwordField: Locator;
-  private readonly submitButton: Locator;
-  private readonly showPasswordButton: Locator;
-  private readonly hidePasswordButton: Locator;
-  private readonly userAgreementLink: Locator;
-  private readonly privacyPolicyLink: Locator;
-  private readonly cookiePolicyLink: Locator;
-  private readonly signInLink: Locator;
+  readonly emailInput: Locator;
+  readonly passwordField: Locator;
+  readonly submitButton: Locator;
+  readonly showPasswordButton: Locator;
+  readonly hidePasswordButton: Locator;
+  readonly userAgreementLink: Locator;
+  readonly privacyPolicyLink: Locator;
+  readonly cookiePolicyLink: Locator;
+  readonly signInLink: Locator;
 
   constructor(page: Page) {
     super(page, baseURL.signup);
     this.emailInput = porPapelVisivel(page, 'textbox', /email|e-mail|phone|telefone|correo/i);
-    this.passwordField = porPapelVisivel(page, 'textbox', /password|senha|contraseña/i);
+    this.passwordField = porPapelVisivel(page, 'textbox', /password|senha|contraseÃ±a/i);
     this.submitButton = porPapelVisivel(
       page,
       'button',
@@ -25,12 +25,12 @@ export class CadastroPage extends BasePage {
     this.showPasswordButton = porPapelVisivel(
       page,
       'button',
-      /show your linkedin password|show password|exibir senha|mostrar senha|mostrar contraseña/i,
+      /show your linkedin password|show password|exibir senha|mostrar senha|mostrar contraseÃ±a/i,
     );
     this.hidePasswordButton = porPapelVisivel(
       page,
       'button',
-      /hide your linkedin password|hide password|ocultar senha|ocultar contraseña/i,
+      /hide your linkedin password|hide password|ocultar senha|ocultar contraseÃ±a/i,
     );
     this.userAgreementLink = page.locator('a[href*="/legal/user-agreement"]:visible').first();
     this.privacyPolicyLink = page.locator('a[href*="/legal/privacy-policy"]:visible').first();
@@ -40,11 +40,11 @@ export class CadastroPage extends BasePage {
 
   async verificarFormulario() {
     await test.step('Validar os campos e o botão principal do cadastro', async () => {
-      await expect(this.emailInput).toBeVisible();
-      await expect(this.passwordField).toBeVisible();
+      await expect.soft(this.emailInput).toBeVisible();
+      await expect.soft(this.passwordField).toBeVisible();
       await this.verificarCampoProtegido(this.passwordField);
-      await expect(this.submitButton).toBeVisible();
-      await expect(this.submitButton).toBeEnabled();
+      await expect.soft(this.submitButton).toBeVisible();
+      await expect.soft(this.submitButton).toBeEnabled();
     });
   }
 
@@ -72,19 +72,19 @@ export class CadastroPage extends BasePage {
 
   async verificarLinksLegais() {
     await test.step('Validar os links dos documentos legais', async () => {
-      await expect(this.userAgreementLink).toBeVisible();
-      await expect(this.userAgreementLink).toHaveAttribute('href', /\/legal\/user-agreement/);
-      await expect(this.privacyPolicyLink).toBeVisible();
-      await expect(this.privacyPolicyLink).toHaveAttribute('href', /\/legal\/privacy-policy/);
-      await expect(this.cookiePolicyLink).toBeVisible();
-      await expect(this.cookiePolicyLink).toHaveAttribute('href', /\/legal\/cookie-policy/);
+      await expect.soft(this.userAgreementLink).toBeVisible();
+      await expect.soft(this.userAgreementLink).toHaveAttribute('href', /\/legal\/user-agreement/);
+      await expect.soft(this.privacyPolicyLink).toBeVisible();
+      await expect.soft(this.privacyPolicyLink).toHaveAttribute('href', /\/legal\/privacy-policy/);
+      await expect.soft(this.cookiePolicyLink).toBeVisible();
+      await expect.soft(this.cookiePolicyLink).toHaveAttribute('href', /\/legal\/cookie-policy/);
     });
   }
 
   async verificarLinkParaInicioDeSessao() {
     await test.step('Validar o link para início de sessão', async () => {
-      await expect(this.signInLink).toBeVisible();
-      await expect(this.signInLink).toHaveAttribute('href', /\/login/);
+      await expect.soft(this.signInLink).toBeVisible();
+      await expect.soft(this.signInLink).toHaveAttribute('href', /\/login/);
     });
   }
 }

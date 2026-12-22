@@ -13,7 +13,7 @@ export function porPapelVisivel(page: Page, role: LocatorRole, name: string | Re
 export class BasePage {
   constructor(
     protected readonly page: Page,
-    private readonly url: string,
+    readonly url: string,
   ) {}
 
   async goto() {
@@ -40,17 +40,17 @@ export class BasePage {
     botaoOcultar: Locator,
   ) {
     await test.step('Alternar a visibilidade do campo protegido', async () => {
-      await expect(campo).toHaveAttribute('type', 'password');
+      await expect.soft(campo).toHaveAttribute('type', 'password');
       await botaoMostrar.click();
-      await expect(campo).toHaveAttribute('type', 'text');
+      await expect.soft(campo).toHaveAttribute('type', 'text');
       await botaoOcultar.click();
-      await expect(campo).toHaveAttribute('type', 'password');
+      await expect.soft(campo).toHaveAttribute('type', 'password');
     });
   }
 
   protected async verificarCampoProtegido(campo: Locator) {
     await test.step('Validar que o campo está protegido', async () => {
-      await expect(campo).toHaveAttribute('type', 'password');
+      await expect.soft(campo).toHaveAttribute('type', 'password');
     });
   }
 }

@@ -4,30 +4,30 @@ import type { FakeLoginCredentials } from '../../../utils/test-data';
 import { BasePage, porPapelVisivel } from './BasePage';
 
 export class InicioSessaoPage extends BasePage {
-  private readonly emailInput: Locator;
-  private readonly passwordField: Locator;
-  private readonly signInButton: Locator;
-  private readonly showPasswordButton: Locator;
-  private readonly hidePasswordButton: Locator;
-  private readonly microsoftSignInButton: Locator;
-  private readonly appleSignInButton: Locator;
-  private readonly passwordRecoveryLink: Locator;
-  private readonly registrationLink: Locator;
+  readonly emailInput: Locator;
+  readonly passwordField: Locator;
+  readonly signInButton: Locator;
+  readonly showPasswordButton: Locator;
+  readonly hidePasswordButton: Locator;
+  readonly microsoftSignInButton: Locator;
+  readonly appleSignInButton: Locator;
+  readonly passwordRecoveryLink: Locator;
+  readonly registrationLink: Locator;
 
   constructor(page: Page) {
     super(page, baseURL.login);
     this.emailInput = porPapelVisivel(page, 'textbox', /e-?mail|phone|telefone|teléfono/i);
-    this.passwordField = porPapelVisivel(page, 'textbox', /password|senha|contraseña/i);
+    this.passwordField = porPapelVisivel(page, 'textbox', /password|senha|contraseÃ±a/i);
     this.signInButton = porPapelVisivel(page, 'button', /^entrar$|^sign in$|^log in$/i);
     this.showPasswordButton = porPapelVisivel(
       page,
       'button',
-      /exibir senha|mostrar contraseña|show password/i,
+      /exibir senha|mostrar contraseÃ±a|show password/i,
     );
     this.hidePasswordButton = porPapelVisivel(
       page,
       'button',
-      /ocultar senha|ocultar contraseña|hide password/i,
+      /ocultar senha|ocultar contraseÃ±a|hide password/i,
     );
     this.microsoftSignInButton = porPapelVisivel(
       page,
@@ -40,7 +40,7 @@ export class InicioSessaoPage extends BasePage {
       /entrar com apple|sign in with apple/i,
     );
     this.passwordRecoveryLink = page.getByRole('link', {
-      name: /forgot password|forgotten password|esqueceu a senha|olvidaste tu contraseña/i,
+      name: /forgot password|forgotten password|esqueceu a senha|olvidaste tu contraseÃ±a/i,
     });
     this.registrationLink = page.getByRole('link', {
       name: /join now|join linkedin|cadastre-se|inscreva-se|únete ahora/i,
@@ -64,10 +64,10 @@ export class InicioSessaoPage extends BasePage {
 
   async verificarBotoesDeLogin() {
     await test.step('Validar os botões de início de sessão disponíveis', async () => {
-      await expect(this.signInButton).toBeVisible();
-      await expect(this.signInButton).toBeEnabled();
-      await expect(this.microsoftSignInButton).toBeVisible();
-      await expect(this.appleSignInButton).toBeVisible();
+      await expect.soft(this.signInButton).toBeVisible();
+      await expect.soft(this.signInButton).toBeEnabled();
+      await expect.soft(this.microsoftSignInButton).toBeVisible();
+      await expect.soft(this.appleSignInButton).toBeVisible();
     });
   }
 
@@ -84,9 +84,9 @@ export class InicioSessaoPage extends BasePage {
   async submeterFormularioVazio() {
     await test.step('Validar o botão principal sem submeter credenciais', async () => {
       await this.signInButton.click();
-      await expect(this.page).toHaveURL(
-        /^https:\/\/(?:www\.)?linkedin\.com\/login\/?(?:[?#].*)?$/i,
-      );
+      await expect
+        .soft(this.page)
+        .toHaveURL(/^https:\/\/(?:www\.)?linkedin\.com\/login\/?(?:[?#].*)?$/i);
     });
   }
 
@@ -111,7 +111,7 @@ export class InicioSessaoPage extends BasePage {
 
   async verificarLoginRejeitado() {
     await test.step('Validar que as credenciais foram rejeitadas', async () => {
-      await expect(this.page).toHaveURL(/linkedin\.com\/(?:login|checkpoint)(?:\/|\?|$)/i);
+      await expect.soft(this.page).toHaveURL(/linkedin\.com\/(?:login|checkpoint)(?:\/|\?|$)/i);
     });
   }
 }

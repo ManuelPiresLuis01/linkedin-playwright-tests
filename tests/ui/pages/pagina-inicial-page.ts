@@ -3,7 +3,7 @@ import { baseURL } from '../../../utils/base-url';
 import { BasePage, locatorVisivel } from './BasePage';
 
 export class PaginaInicialPage extends BasePage {
-  private readonly loginEntry: Locator;
+  readonly loginEntry: Locator;
 
   constructor(page: Page) {
     super(page, baseURL.base);
